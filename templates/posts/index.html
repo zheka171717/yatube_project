@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1 class="mb-4">Последние обновления на сайте</h1>
+
+  {% for post in posts %}
+    <article class="card mb-4">
+      <div class="card-body">
+        <ul class="list-unstyled mb-3">
+          <li>
+            <strong>Автор:</strong>
+            {{ post.author.get_full_name|default:post.author.username }}
+          </li>
+          <li>
+            <strong>Дата публикации:</strong>
+            {{ post.pub_date|date:"d E Y" }}
+          </li>
+        </ul>
+        <p class="mb-2">{{ post.text }}</p>
+        {% if post.group %}
+          <a href="{% url 'posts:group_list' post.group.slug %}">все записи группы</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p>Постов пока нет.</p>
+  {% endfor %}
+{% endblock %}
